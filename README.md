@@ -1,8 +1,9 @@
 # Podman For Ubuntu
 
-## Scripts to install latest version of Podman v5 on Ubuntu
+## Scripts to install latest version of Podman v6 on Ubuntu
 
-The installation of Podman v5 on Ubuntu is simple once you've tried it!!  
+The installation of Podman v6 on Ubuntu is simple once you've tried it!!  
+NOTE: The Linux amd64 build available on Podman's Github Releases page does not appear to work for Linux Native.  
 
 This script installs already built binaries of some helper programs if available and builds PODMAN from source.  
 PASST is built from its source from https://passt.top  

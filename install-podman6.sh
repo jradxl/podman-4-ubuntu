@@ -1,29 +1,36 @@
 #!/bin/bash
 
+#Version: 20261218
+
 ## USAGE:
-## ./install-podman5.sh [podman | conmon]
+## ./install-podman6.sh [podman | conmon]
 ##
 
 #Check for a few to see if install script should run.
-pkgs='wget curl git libsystemd-dev'
-install=false
-for pkg in $pkgs; do
+pkgs=(wget curl git libsystemd-dev libglib2.0-dev go-md2man libgpgme-dev libseccomp-dev libbtrfs-dev)
+count=${#pkgs[@]}
+installed=0
+for pkg in ${pkgs[@]}; do
   status="$(dpkg-query -W --showformat='${db:Status-Status}' "$pkg" 2>&1)"
-  #echo "$status"
-  if [[ ! "$?" == 0 ]] || [[ ! "$status" == installed ]]; then
-    install=true
-    break
+  ret="$?"
+  #echo "$ret"
+  if [[ "$ret" == 0 ]]; then
+	installed=$((installed+1))
+	#echo $installed
   fi
 done
-if "$install"; then
+
+if [[ "$installed" != "$count" ]]; then
     echo "Missing some dependancies..."
     exit 1
+else
+   echo "Good: Required dependancies are installed."
 fi
 
 if [[ "$(command -v lastversion)" ]]; then
     echo "Good: Lastversion is installed: $(lastversion --version)"
 else
-    echo "Please run the script, install-deps-as-root.sh first..."
+    echo "Please install LASTVERSION first, using PIPX..."
     exit 1
 fi
 
@@ -108,7 +115,8 @@ build-passt() {
 }
 
 #Needs sudo apt-get install expect. Is BUG and has been reported
-current_passt=$(unbuffer passt --version | grep passt | awk '{print $2}' | cut -c1-18)
+#current_passt=$(unbuffer passt --version | grep passt | awk '{print $2}' | cut -c1-18)
+current_passt=$(passt --version | grep passt | awk '{print $2}' | cut -c1-18)
 echo "Current PASST/PASTA is: ${current_passt}"
 echo "PASST/PASTA install location is: $(which passt)"
 rm -rf "$HOME/podman/builds/passt"
@@ -357,9 +365,11 @@ if [[ "${current_podman}" == "${latest_podman}" ]]; then
     if [[ "$1" == "podman" ]]; then
         echo "Force build PODMAN specified... "
         build_podman 
+		echo "Could Build Podman"
     fi
 else
     build_podman
+	echo "Could Build Podman"
 fi
 cd "$cwd" || exit 1
 
@@ -401,7 +411,8 @@ echo "RUNC version installed: $(runc --version | grep "runc version")"
 echo "CRUN version installed: $(crun --version | grep "crun version")"
 echo "CONMON installed: $(conmon --version | grep "conmon version")"
 echo "FUSE_OVERLAYFS installed: $(fuse-overlayfs --version | grep overlayfs)"
-echo "PASST/PASTA installed: $(unbuffer passt --version | grep passt)"
+#echo "PASST/PASTA installed: $(unbuffer passt --version | grep passt)"
+echo "PASST/PASTA installed: $(passt --version | grep passt)"
 echo "SLIRP4NETNS installed: $(slirp4netns --version | grep slirp4netns)"
 
 echo ""
@@ -496,5 +507,9 @@ else
     mv catatonit.x86_64 "$HOME/podman/bin/catatonit"
 fi
 
+sync
+echo "Trying Hello-World..."
+podman run --rm hello-world
+
 ## END
-## May 2025
+## Dec 2026

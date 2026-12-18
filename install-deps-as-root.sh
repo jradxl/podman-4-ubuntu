@@ -1,6 +1,8 @@
 #!/bin/bash
 
-echo "Installing dependencies for Podman v5, using root/sudo"
+#Version: 20261218
+
+echo "Installing dependencies for Podman v6, using root/sudo"
 
 sudo apt-get -y update && sudo apt-get -y upgrade
 
@@ -8,13 +10,17 @@ sudo apt-get -y update && sudo apt-get -y upgrade
 # Lets try without:  libselinux1-dev \
 
 # Go is needed:      golang-go \
+# Or, install go packagae manager: https://github.com/voidint/g
 
-# go-md2man is needed: Doesn't have dependencies, so use Ubuntu Package version
+# go-md2man is needed: Doesn't have dependencies, so use Ubuntu/Debian Package version
 sudo apt-get -y install go-md2man
     
 # If not build here: netavark \
 # If not build here: passt \
 # If not build here: runc \
+
+## 20261218: Not convinced these are necessary
+## expect libdevmapper-dev libprotobuf-c-dev libprotobuf-dev libtcl9.1 libudev-dev seccomp tcl-expect tcl9.1
 
 sudo apt-get -y install \
     btrfs-progs \
@@ -41,7 +47,6 @@ sudo apt-get -y install \
     uidmap \
     wget \
     expect
-    
 exit 0
 
 # Reference:
