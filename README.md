@@ -12,8 +12,8 @@ Also CONMON has to be built to get the systemd and journald support.
 
 Only for AMD64
 
-On Ubuntu Jammy the version in the package archive is v3, on Lunar and Mantic it is 4.3 and on Ubuntu Noble it is 4.9.3  
-At time of updating this project, PODMON is 5.5.0  
+On Ubuntu Jammy the version in the package archive is v3, on Ubuntu Noble it is 4.9.3 and on Resolute it is 5.7.0  
+At time of updating this project, PODMON is 6.2.1  
 
 Both podman ROOTFUL and ROOTLESS are supported.
 I have found it's better to install all binaries and config files as SUDO/ROOT.  
